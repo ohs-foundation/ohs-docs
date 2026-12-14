@@ -382,6 +382,31 @@
       "searchIndexed": true
     },
     {
+      "id": "tutorials-and-codelabs-web-portal-run-from-source",
+      "path": "/ohs-docs/tutorials-and-codelabs/web-portal-run-from-source/",
+      "searchIndexed": true
+    },
+    {
+      "id": "tutorials-and-codelabs-web-portal-configure",
+      "path": "/ohs-docs/tutorials-and-codelabs/web-portal-configure/",
+      "searchIndexed": true
+    },
+    {
+      "id": "tutorials-and-codelabs-web-portal-setup-wizard",
+      "path": "/ohs-docs/tutorials-and-codelabs/web-portal-setup-wizard/",
+      "searchIndexed": true
+    },
+    {
+      "id": "tutorials-and-codelabs-web-portal-users",
+      "path": "/ohs-docs/tutorials-and-codelabs/web-portal-users/",
+      "searchIndexed": true
+    },
+    {
+      "id": "tutorials-and-codelabs-web-portal-extension",
+      "path": "/ohs-docs/tutorials-and-codelabs/web-portal-extension/",
+      "searchIndexed": true
+    },
+    {
       "id": "learn-overview",
       "path": "/ohs-docs/learn/",
       "searchIndexed": true

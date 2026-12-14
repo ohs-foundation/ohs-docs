@@ -253,6 +253,19 @@ const sidebars = {
         },
         {
           type: "category",
+          label: "Web Portal",
+          collapsible: true,
+          collapsed: false,
+          items: [
+            "tutorials-and-codelabs/web-portal-run-from-source",
+            "tutorials-and-codelabs/web-portal-configure",
+            "tutorials-and-codelabs/web-portal-setup-wizard",
+            "tutorials-and-codelabs/web-portal-users",
+            "tutorials-and-codelabs/web-portal-extension",
+          ],
+        },
+        {
+          type: "category",
           label: "OHS Player Toolkit",
           collapsible: true,
           collapsed: false,

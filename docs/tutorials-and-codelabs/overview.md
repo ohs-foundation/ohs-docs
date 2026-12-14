@@ -45,6 +45,18 @@ Learn the core storage, sync, and form-capture layers of the [Kotlin Multiplatfo
 | Parquet Visualization in Superset | Tutorial | Connect Apache Superset to Spark SQL and assemble indicator dashboards | [Start tutorial](/tutorials-and-codelabs/data-pipes-superset/) |
 | GCP FHIR Store and BigQuery Sink | Tutorial | Google Cloud Healthcare API FHIR store with BigQuery streaming export | [Start tutorial](/tutorials-and-codelabs/data-pipes-gcp-fhirstore/) |
 
+## Web Portal
+
+Run, configure and extend the [Web Portal](/components/web-portal/), the administration interface for the reference environment.
+
+| Learning module | Type | What you build | Link |
+| --- | --- | --- | --- |
+| Run the Web Portal from Source | Codelab | The Portal development server against a local HAPI FHIR server and Keycloak, with sample data | [Start codelab](/tutorials-and-codelabs/web-portal-run-from-source/) |
+| Configure Without a Rebuild | Codelab | A deployment's name, colours, sidebar, flags, permissions, copy and dashboard set from one JSON document | [Start codelab](/tutorials-and-codelabs/web-portal-configure/) |
+| Setup Wizard | Codelab | A location hierarchy, an organisation and a care team committed in one transaction | [Start codelab](/tutorials-and-codelabs/web-portal-setup-wizard/) |
+| Set Up Users | Codelab | Users that exist in Keycloak and as FHIR Practitioners, with their assignments | [Start codelab](/tutorials-and-codelabs/web-portal-users/) |
+| Write an Extension | Codelab | Pages, a sidebar entry, dashboard widgets, a row action and a form from one manifest | [Start codelab](/tutorials-and-codelabs/web-portal-extension/) |
+
 ## OHS Player Reference Toolkit
 
 | Learning module | Type | What you build | Link |
@@ -61,5 +73,6 @@ Learn the core storage, sync, and form-capture layers of the [Kotlin Multiplatfo
 ## Suggested progression by role
 
 - **Multiplatform, mobile, and web developers** can begin with the [FHIR Engine Codelab](/tutorials-and-codelabs/engine/) and proceed to the [Data Capture Codelab](/tutorials-and-codelabs/data-capture/).
+- **Web developers working on the Portal** can begin with [Run the Web Portal from Source](/tutorials-and-codelabs/web-portal-run-from-source/), then [Configure Without a Rebuild](/tutorials-and-codelabs/web-portal-configure/) and [Write an Extension](/tutorials-and-codelabs/web-portal-extension/).
 - **Backend and DevOps engineers** can explore [Info Gateway Getting Started](/tutorials-and-codelabs/info-gateway-getting-started/), [Run Info Gateway in Docker](/tutorials-and-codelabs/info-gateway-docker/), [Create an Access Checker Plugin](/tutorials-and-codelabs/info-gateway-access-checker/), or try the [Gateway Security Codelab](/tutorials-and-codelabs/gateway-access-rules/).
 - **Health informaticians and data analysts** can progress through [Streaming Analytics with SQL-on-FHIR](/tutorials-and-codelabs/sql-on-fhir-analytics/), [Analytics Test Servers Setup](/tutorials-and-codelabs/data-pipes-test-servers/), [Single Machine Analytics Deployment](/tutorials-and-codelabs/data-pipes-single-machine/), and [Parquet Visualization in Superset](/tutorials-and-codelabs/data-pipes-superset/).
