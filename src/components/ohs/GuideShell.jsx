@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import { useLocation } from "@docusaurus/router";
 import { useDoc, useDocsSidebar } from "@docusaurus/plugin-content-docs/client";
 import DocSidebarItems from "@theme/DocSidebarItems";
@@ -79,6 +80,7 @@ function PageToc({ entries, activeId, mobile = false }) {
  */
 function SectionNav({ className }) {
   const { pathname } = useLocation();
+  const blueprintsUrl = useBaseUrl("/blueprints/");
   const isHome = pathname === "/" || pathname === "/ohs-docs/" || pathname === "/ohs-docs";
   const inAbout = pathname.includes("/why-ohs/") || pathname.includes("/governance-and-standards/");
   const inFHIR = pathname.includes("/fhir-foundations/");
@@ -125,6 +127,7 @@ function SectionNav({ className }) {
       >
         Pathways
       </Link>
+      <a href={blueprintsUrl}>Blueprints</a>
       <Link
         to="/resources/"
         className={inCommunity ? "active" : undefined}

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="t6 d6">
+  <title id="t6">Comparing direct 3P FHIR-to-DHIS2 adaptors with warehouse-mediated aggregation</title>
+  <desc id="d6">Top track shows Direct 3P FHIR Adaptor pushing event or tracker payloads directly from a FHIR server to DHIS2. Bottom track shows Warehouse Mediator (BP-01) flattening resources through FHIR Data Pipes and SQL Warehouse before OpenFn submits aggregate payloads to DHIS2.</desc>
+  <style>
+    :root, svg {
+      --found: #2D86C4; --found-fill: #E3F1FA;
+      --player: #5A44C4; --player-fill: #EDEAF9;
+      --ai: #D97706; --ai-ink: #B45309; --ai-fill: #FEF3C7;
+      --store: #5F6368; --store-top: #7E848A; --store-fill: #F1F3F4;
+      --ink: #162325; --muted: #526367; --line: #8A979B; --hair: #DCE5E3; --bg: #FFFFFF;
+    }
+    .bg { fill: var(--bg); }
+    .band { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-dasharray: 7 5; opacity: .78; }
+    .band-t { font: 600 11px "IBM Plex Mono", ui-monospace, monospace; fill: var(--muted); letter-spacing: .06em; }
+    .b-fn { fill: var(--found-fill); stroke: var(--found); stroke-width: 2; }
+    .b-pl { fill: var(--player-fill); stroke: var(--player); stroke-width: 2; }
+    .b-ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: 2; }
+    .b-st { fill: var(--store-fill); stroke: var(--store); stroke-width: 2; }
+    .t-fn { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--found); text-anchor: middle; }
+    .t-pl { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--player); text-anchor: middle; }
+    .t-ai { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ai-ink); text-anchor: middle; }
+    .t-ink { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .sub { font: 400 12.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
+    .mono { font: 500 11px "IBM Plex Mono", ui-monospace, monospace; fill: var(--muted); text-anchor: middle; }
+    .leg { font: 400 13px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ink); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2.2; }
+    .hair { stroke: var(--hair); stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 10 5 L 0 9.2 z" fill="var(--line)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="420"/>
+
+  <!-- TRACK A: DIRECT 3P FHIR ADAPTOR -->
+  <rect class="band" x="28" y="20" width="1064" height="148" rx="14"/>
+  <text class="band-t" x="48" y="44">TRACK A · DIRECT 3P FHIR ADAPTOR (EVENT / TRACKER RECORD SYNC · CONCEPT)</text>
+
+  <rect class="b-st" x="62" y="64" width="190" height="80" rx="10"/>
+  <text class="t-ink" x="157" y="96">FHIR R4 Server</text>
+  <text class="sub" x="157" y="117">Subscriptions / polling</text>
+  <text class="mono" x="157" y="134">Patient · Encounter</text>
+
+  <path class="flow" d="M 254 104 L 380 104" marker-end="url(#ah)"/>
+  <text class="mono" x="317" y="93">FHIR JSON</text>
+
+  <rect class="b-pl" x="384" y="64" width="290" height="80" rx="10"/>
+  <text class="t-pl" x="529" y="95">3P FHIR-to-DHIS2 Adaptor</text>
+  <text class="sub" x="529" y="116">Direct resource-to-TEI / Event map</text>
+  <text class="mono" x="529" y="134">OptionSet &amp; OrgUnit ID resolution</text>
+
+  <path class="flow" d="M 676 104 L 826 104" marker-end="url(#ah)"/>
+  <text class="mono" x="751" y="93">Tracker / Events</text>
+
+  <rect class="b-st" x="830" y="64" width="226" height="80" rx="10"/>
+  <text class="t-ink" x="943" y="96">DHIS2 Tracker</text>
+  <text class="sub" x="943" y="117">Individual / case events</text>
+  <text class="mono" x="943" y="134">/api/tracker</text>
+
+  <!-- TRACK B: WAREHOUSE MEDIATOR (BP-01) -->
+  <rect class="band" x="28" y="190" width="1064" height="148" rx="14"/>
+  <text class="band-t" x="48" y="214">TRACK B · SQL WAREHOUSE MEDIATOR (AGGREGATE INDICATOR REPORTING · SEE BP-01 FIELD-PROVEN)</text>
+
+  <rect class="b-st" x="62" y="234" width="166" height="80" rx="10"/>
+  <text class="t-ink" x="145" y="266">FHIR R4 Server</text>
+  <text class="sub" x="145" y="287">Clinical records</text>
+
+  <path class="flow" d="M 230 274 L 266 274" marker-end="url(#ah)"/>
+
+  <rect class="b-fn" x="270" y="234" width="176" height="80" rx="10"/>
+  <text class="t-fn" x="358" y="266">FHIR Data Pipes</text>
+  <text class="sub" x="358" y="287">SQL-on-FHIR views</text>
+
+  <path class="flow" d="M 448 274 L 484 274" marker-end="url(#ah)"/>
+
+  <rect class="b-st" x="488" y="234" width="164" height="80" rx="10"/>
+  <text class="t-ink" x="570" y="266">SQL Warehouse</text>
+  <text class="sub" x="570" y="287">Pre-aggregated SQL</text>
+
+  <path class="flow" d="M 654 274 L 690 274" marker-end="url(#ah)"/>
+
+  <rect class="b-ai" x="694" y="234" width="150" height="80" rx="10"/>
+  <text class="t-ai" x="769" y="266">OpenFn Jobs</text>
+  <text class="sub" x="769" y="287">Scheduled sync</text>
+
+  <path class="flow" d="M 846 274 L 882 274" marker-end="url(#ah)"/>
+
+  <rect class="b-st" x="886" y="234" width="170" height="80" rx="10"/>
+  <text class="t-ink" x="971" y="266">DHIS2 Aggregate</text>
+  <text class="sub" x="971" y="287">/api/dataValueSets</text>
+
+  <!-- Legend -->
+  <path class="hair" d="M 120 364 H 1000"/>
+  <circle cx="195" cy="392" r="7.5" fill="var(--player)"/>
+  <text class="leg" x="211" y="397">Direct 3P FHIR adaptor</text>
+  <circle cx="425" cy="392" r="7.5" fill="var(--found)"/>
+  <text class="leg" x="441" y="397">OHS FHIR Data Pipes</text>
+  <circle cx="635" cy="392" r="7.5" fill="var(--ai)"/>
+  <text class="leg" x="651" y="397">OpenFn orchestration</text>
+  <circle cx="845" cy="392" r="7.5" fill="var(--store)"/>
+  <text class="leg" x="861" y="397">FHIR, SQL &amp; DHIS2</text>
+</svg>

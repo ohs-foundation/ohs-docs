@@ -299,6 +299,11 @@ const sidebars = {
       items: [
         "overview/solutions-and-pathways",
         "overview/architecture-samples",
+        {
+          type: "link",
+          label: "Architecture Blueprints",
+          href: "pathname:///blueprints/",
+        },
       ],
     },
   ],

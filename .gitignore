@@ -24,3 +24,4 @@ yarn-error.log*
 # Python bytecode from the tools scripts
 __pycache__/
 *.pyc
+/blueprints-site/.venv/

@@ -122,6 +122,11 @@ const config = {
           position: "left",
         },
         {
+          href: "pathname:///blueprints/",
+          label: "Blueprints",
+          position: "left",
+        },
+        {
           to: "/resources/",
           label: "Community",
           position: "left",

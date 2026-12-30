@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="t4 d4">
+  <title id="t4">Hybrid FHIR and OpenMRS coexistence via FHIR2 Facade</title>
+  <desc id="d4">Frontline OHS mobile apps sync through the OHS FHIR Info Gateway to the OpenMRS FHIR2 R4 facade without replacing OpenMRS core tables. In parallel, FHIR Data Pipes extracts FHIR resources from the facade into a SQL warehouse powering population health dashboards.</desc>
+  <style>
+    :root, svg {
+      --found: #2D86C4; --found-fill: #E3F1FA;
+      --player: #5A44C4; --player-fill: #EDEAF9;
+      --store: #5F6368; --store-top: #7E848A; --store-fill: #F1F3F4;
+      --ink: #162325; --muted: #526367; --line: #8A979B; --hair: #DCE5E3; --bg: #FFFFFF;
+    }
+    .bg { fill: var(--bg); }
+    .band { fill: #FAFDFC; stroke: var(--line); stroke-width: 1.8; stroke-dasharray: 7 5; }
+    .band-t { font: 600 11px "IBM Plex Mono", ui-monospace, monospace; fill: var(--muted); letter-spacing: .06em; }
+    .b-fn { fill: var(--found-fill); stroke: var(--found); stroke-width: 2; }
+    .b-pl { fill: var(--player-fill); stroke: var(--player); stroke-width: 2; }
+    .b-st { fill: var(--store-fill); stroke: var(--store); stroke-width: 2; }
+    .t-fn { font: 600 15px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--found); text-anchor: middle; }
+    .t-pl { font: 600 15px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--player); text-anchor: middle; }
+    .t-ink { font: 600 15px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .sub { font: 400 12.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
+    .mono { font: 500 11.5px "IBM Plex Mono", ui-monospace, monospace; fill: var(--muted); text-anchor: middle; }
+    .leg { font: 400 13px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ink); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2.2; }
+    .cyl { fill: var(--store); }
+    .cyl-t { fill: var(--store-top); }
+    .hair { stroke: var(--hair); stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 10 5 L 0 9.2 z" fill="var(--line)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="420"/>
+
+  <!-- Mobile App -->
+  <rect class="b-fn" x="42" y="130" width="144" height="90" rx="10"/>
+  <text class="t-fn" x="114" y="164">OHS Mobile App</text>
+  <text class="sub" x="114" y="185">KMP / Android SDK</text>
+  <text class="mono" x="114" y="204">Offline SQLite</text>
+
+  <path class="flow" d="M 188 175 L 224 175" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <!-- Info Gateway -->
+  <rect class="b-pl" x="228" y="130" width="144" height="90" rx="10"/>
+  <text class="t-pl" x="300" y="164">Info Gateway</text>
+  <text class="sub" x="300" y="185">Sync scoping</text>
+  <text class="mono" x="300" y="204">SMART-on-FHIR</text>
+
+  <path class="flow" d="M 374 175 L 414 175" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <!-- OpenMRS + FHIR2 Facade boundary -->
+  <rect class="band" x="418" y="54" width="248" height="274" rx="16"/>
+  <text class="band-t" x="542" y="76" text-anchor="middle">EXISTING HOSPITAL / CLINIC EHR</text>
+
+  <rect class="b-fn" x="438" y="96" width="208" height="80" rx="10"/>
+  <text class="t-fn" x="542" y="128">FHIR Facade (FHIR2)</text>
+  <text class="mono" x="542" y="150">/openmrs/ws/fhir2/R4</text>
+
+  <path class="flow" d="M 542 178 L 542 206" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <rect class="b-st" x="438" y="210" width="208" height="96" rx="10"/>
+  <text class="t-ink" x="542" y="242">OpenMRS Core</text>
+  <text class="sub" x="542" y="263">MySQL · Concept Dictionary</text>
+  <text class="mono" x="542" y="284">Existing clinical UI preserved</text>
+
+  <!-- Analytics export from FHIR2 Facade -->
+  <path class="flow" d="M 648 136 L 702 136" marker-end="url(#ah)"/>
+
+  <rect class="b-fn" x="706" y="96" width="144" height="80" rx="10"/>
+  <text class="t-fn" x="778" y="128">FHIR Data Pipes</text>
+  <text class="sub" x="778" y="149">Batch / streaming</text>
+  <text class="mono" x="778" y="166">SQL-on-FHIR</text>
+
+  <path class="flow" d="M 852 136 L 888 136" marker-end="url(#ah)"/>
+
+  <!-- Warehouse cylinder -->
+  <g transform="translate(894,90)">
+    <ellipse cx="42" cy="0" rx="42" ry="11" class="cyl-t"/>
+    <path d="M 0 0 v 16 a 42 11 0 0 0 84 0 v -16 z" class="cyl"/>
+    <ellipse cx="42" cy="24" rx="42" ry="11" class="cyl-t"/>
+    <path d="M 0 24 v 16 a 42 11 0 0 0 84 0 v -16 z" class="cyl"/>
+    <ellipse cx="42" cy="48" rx="42" ry="11" class="cyl-t"/>
+    <path d="M 0 48 v 16 a 42 11 0 0 0 84 0 v -16 z" class="cyl"/>
+  </g>
+  <text class="t-ink" x="936" y="182">SQL Warehouse</text>
+
+  <path class="flow" d="M 936 196 L 936 226" marker-end="url(#ah)"/>
+
+  <rect class="b-pl" x="854" y="230" width="224" height="76" rx="10"/>
+  <text class="t-pl" x="966" y="262">Population Dashboards</text>
+  <text class="sub" x="966" y="283">Superset · Notebooks · SQL</text>
+
+  <!-- Legend -->
+  <path class="hair" d="M 120 356 H 1000"/>
+  <circle cx="205" cy="388" r="7.5" fill="var(--found)"/>
+  <text class="leg" x="221" y="393">OHS SDKs, FHIR facade &amp; Data Pipes</text>
+  <circle cx="515" cy="388" r="7.5" fill="var(--player)"/>
+  <text class="leg" x="531" y="393">Info Gateway &amp; dashboards</text>
+  <circle cx="755" cy="388" r="7.5" fill="var(--store)"/>
+  <text class="leg" x="771" y="393">OpenMRS core &amp; SQL store</text>
+</svg>

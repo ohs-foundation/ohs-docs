@@ -85,11 +85,7 @@ test("built HTML renders distinct per-page git timestamps and landing footer sit
     "Build output directory is missing; run `npm run check:build` first.",
   );
 
-  const [indexHtml, whyOhsHtml, engineHtml] = await Promise.all([
-    readFile(join(outputRoot, "index.html"), "utf8"),
-    readFile(join(outputRoot, "why-ohs/index.html"), "utf8"),
-    readFile(join(outputRoot, "tutorials-and-codelabs/engine/index.html"), "utf8"),
-  ]);
+  const indexHtml = await readFile(join(outputRoot, "index.html"), "utf8");
 
   const expectedSite = formatLastUpdated(gitLastCommitIso());
   assert.ok(
@@ -103,19 +99,29 @@ test("built HTML renders distinct per-page git timestamps and landing footer sit
   );
   assert.ok(indexHtml.includes("UTC"), "Landing page footer timestamp should name UTC");
 
-  const whyExpected = formatLastUpdated(gitLastCommitIso("docs/overview/why-ohs.md"));
-  const engineExpected = formatLastUpdated(
-    gitLastCommitIso("docs/tutorials-and-codelabs/engine.md"),
-  );
-  assert.notEqual(
-    whyExpected.iso,
-    engineExpected.iso,
-    "Test fixture pages must have distinct git commit dates",
-  );
+  const candidates = [
+    ["why-ohs", "docs/overview/why-ohs.md", "why-ohs/index.html"],
+    ["engine", "docs/tutorials-and-codelabs/engine.md", "tutorials-and-codelabs/engine/index.html"],
+    ["governance", "docs/overview/governance-and-standards.md", "overview/governance-and-standards/index.html"],
+    ["prerequisites", "docs/prerequisites.md", "prerequisites/index.html"],
+  ].map(([label, docPath, outRel]) => ({
+    label,
+    outRel,
+    expected: formatLastUpdated(gitLastCommitIso(docPath)),
+  }));
 
-  for (const [label, html, expected] of [
-    ["why-ohs", whyOhsHtml, whyExpected],
-    ["engine", engineHtml, engineExpected],
+  const first = candidates[0];
+  const second = candidates.find((c) => c.expected.iso !== first.expected.iso);
+  assert.ok(second, "Test fixture pages must have distinct git commit dates");
+
+  const [firstHtml, secondHtml] = await Promise.all([
+    readFile(join(outputRoot, first.outRel), "utf8"),
+    readFile(join(outputRoot, second.outRel), "utf8"),
+  ]);
+
+  for (const { label, html, expected } of [
+    { label: first.label, html: firstHtml, expected: first.expected },
+    { label: second.label, html: secondHtml, expected: second.expected },
   ]) {
     assert.ok(
       html.includes('class="ohs-last-updated"'),
