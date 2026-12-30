@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import { useDoc } from "@docusaurus/plugin-content-docs/client";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import SearchBar from "@theme/SearchBar";
@@ -9,6 +10,7 @@ import { formatLastUpdated } from "@site/src/utils/formatTimestamp.mjs";
 function LandingHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
+  const blueprintsUrl = useBaseUrl("/blueprints/");
   useEffect(() => {
     function onKeyDown(event) {
       if (event.key === "Escape" && menuOpen) {
@@ -33,6 +35,7 @@ function LandingHeader() {
           <Link to="/learn/">Learn</Link>
           <Link to="/get-started/">Build</Link>
           <Link to="/overview/solutions-and-pathways/">Pathways</Link>
+          <a href={blueprintsUrl}>Blueprints</a>
           <Link to="/resources/">Community</Link>
         </nav>
         <div className="ohs-nav-actions">
@@ -127,6 +130,7 @@ function PillarsSection() {
 }
 
 function Footer({ siteLastUpdated }) {
+  const blueprintsUrl = useBaseUrl("/blueprints/");
   return (
     <footer className="ohs-footer">
       <div className="ohs-footer-inner">
@@ -147,6 +151,7 @@ function Footer({ siteLastUpdated }) {
           <Link to="/get-started/">Learn & Get Started</Link>
           <Link to="/tutorials-and-codelabs/">Tutorials & Codelabs</Link>
           <Link to="/overview/solutions-and-pathways/">Pathways</Link>
+          <a href={blueprintsUrl}>Blueprints</a>
           <Link to="/resources/">Community</Link>
           <a href="https://github.com/ohs-foundation" target="_blank" rel="noopener noreferrer">
             GitHub Repositories ↗

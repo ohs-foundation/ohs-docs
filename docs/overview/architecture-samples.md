@@ -67,6 +67,7 @@ Because Open Health Stack is modular, organisations can modernize specific parts
 
 ## Where to go next
 
+- [Architecture Blueprints](pathname:///blueprints/) collects field-proven, pilot, reference, and concept integration patterns.
 - [Adoption pathways](/overview/solutions-and-pathways/) explains how to select an adoption model.
 - [The architecture](/ohs-player/architecture/) details how OHS Player reference components connect.
 - [Reference Analytics](/components/reference-analytics/) covers deploying SQL-on-FHIR reporting pipelines.

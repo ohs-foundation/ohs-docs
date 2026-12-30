@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Broken reference dilemma vs. Perimeter ingress translation via OHS FHIR Info Gateway</title>
+  <desc id="d2">Top section shows direct synchronization failing with 400 or 422 because Practitioner/abc on Server A does not match Practitioner/xyz on Server B. Bottom section shows OHS FHIR Info Gateway intercepting the inbound payload, checking SMART scopes, running AccessChecker with sub-2ms Redis lookup via canonical NIK, and rewriting the payload to Practitioner/xyz before forwarding to a vanilla FHIR store.</desc>
+  <style>
+    :root, svg {
+      --found: #2D86C4; --found-fill: #E3F1FA;
+      --player: #5A44C4; --player-fill: #EDEAF9;
+      --ai: #D97706; --ai-ink: #B45309; --ai-fill: #FEF3C7;
+      --err: #B91C1C; --err-fill: #FEF2F2;
+      --store: #5F6368; --store-top: #7E848A; --store-fill: #F1F3F4;
+      --ink: #162325; --muted: #526367; --line: #8A979B; --hair: #DCE5E3; --bg: #FFFFFF;
+    }
+    .bg { fill: var(--bg); }
+    .band { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-dasharray: 7 5; opacity: .78; }
+    .band-t { font: 600 11px "IBM Plex Mono", ui-monospace, monospace; fill: var(--muted); letter-spacing: .06em; }
+    .gw-box { fill: #FAF9FE; stroke: var(--player); stroke-width: 2; stroke-dasharray: 7 5; }
+    .b-fn { fill: var(--found-fill); stroke: var(--found); stroke-width: 2; }
+    .b-pl { fill: var(--player-fill); stroke: var(--player); stroke-width: 2; }
+    .b-ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: 2; }
+    .b-st { fill: var(--store-fill); stroke: var(--store); stroke-width: 2; }
+    .b-er { fill: var(--err-fill); stroke: var(--err); stroke-width: 1.8; }
+    .t-fn { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--found); text-anchor: middle; }
+    .t-pl { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--player); text-anchor: middle; }
+    .t-ai { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ai-ink); text-anchor: middle; }
+    .t-er { font: 600 13px "IBM Plex Mono", ui-monospace, monospace; fill: var(--err); text-anchor: middle; }
+    .t-ink { font: 600 14.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .sub { font: 400 12.5px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
+    .mono { font: 500 11.5px "IBM Plex Mono", ui-monospace, monospace; fill: var(--muted); text-anchor: middle; }
+    .leg { font: 400 13px "Hanken Grotesk", Inter, system-ui, sans-serif; fill: var(--ink); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2.2; }
+    .flow-err { fill: none; stroke: var(--err); stroke-width: 2.2; stroke-dasharray: 6 4; }
+    .hair { stroke: var(--hair); stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 10 5 L 0 9.2 z" fill="var(--line)"/>
+    </marker>
+    <marker id="ah-er" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 10 5 L 0 9.2 z" fill="var(--err)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="480"/>
+
+  <!-- TOP BAND: THE BROKEN REFERENCE DILEMMA -->
+  <rect class="band" x="28" y="18" width="1064" height="128" rx="14"/>
+  <text class="band-t" x="48" y="42">1. THE BROKEN REFERENCE DILEMMA · DIRECT SERVER-TO-SERVER SYNC</text>
+
+  <rect class="b-st" x="62" y="58" width="244" height="70" rx="10"/>
+  <text class="t-ink" x="184" y="84">Server A (Local Clinic EMR)</text>
+  <text class="mono" x="184" y="106">participant: Practitioner/abc</text>
+
+  <path class="flow-err" d="M 310 93 L 448 93" marker-end="url(#ah-er)"/>
+  <rect class="b-er" x="454" y="68" width="212" height="50" rx="8"/>
+  <text class="t-er" x="560" y="89">400 / 422 REJECTED</text>
+  <text class="sub" x="560" y="107">Practitioner/abc unknown</text>
+  <path class="flow-err" d="M 670 93 L 806 93" marker-end="url(#ah-er)"/>
+
+  <rect class="b-st" x="812" y="58" width="244" height="70" rx="10"/>
+  <text class="t-ink" x="934" y="84">Server B (Target FHIR Store)</text>
+  <text class="mono" x="934" y="106">database holds: Practitioner/xyz</text>
+
+  <!-- BOTTOM BAND: PERIMETER INGRESS TRANSLATION -->
+  <rect class="band" x="28" y="168" width="1064" height="236" rx="14"/>
+  <text class="band-t" x="48" y="192">2. RECOMMENDED ARCHITECTURE · PERIMETER TRANSLATION VIA OHS FHIR INFO GATEWAY</text>
+
+  <!-- Inbound payload -->
+  <rect class="b-st" x="50" y="250" width="186" height="90" rx="10"/>
+  <text class="t-ink" x="143" y="280">Inbound Payload</text>
+  <text class="sub" x="143" y="301">POST Encounter / Bundle</text>
+  <text class="mono" x="143" y="321">Practitioner/abc</text>
+
+  <path class="flow" d="M 238 295 L 274 295" marker-end="url(#ah)"/>
+
+  <!-- OHS FHIR Info Gateway Container -->
+  <rect class="gw-box" x="278" y="206" width="540" height="178" rx="14"/>
+  <text class="band-t" x="548" y="226" text-anchor="middle" style="fill:var(--player)">OHS FHIR INFO GATEWAY (STATELESS INGRESS PROXY)</text>
+
+  <!-- Step 1 -->
+  <rect class="b-pl" x="296" y="242" width="150" height="86" rx="9"/>
+  <text class="t-pl" x="371" y="272">1. Auth &amp; Scope</text>
+  <text class="sub" x="371" y="293">OIDC / SMART</text>
+  <text class="mono" x="371" y="311">token validation</text>
+
+  <path class="flow" d="M 448 285 L 468 285" marker-end="url(#ah)"/>
+
+  <!-- Step 2 -->
+  <rect class="b-pl" x="471" y="242" width="174" height="86" rx="9"/>
+  <text class="t-pl" x="558" y="270">2. AccessChecker</text>
+  <text class="sub" x="558" y="291">Extract abc → NIK</text>
+  <text class="mono" x="558" y="311">resolveTargetId()</text>
+
+  <!-- Redis sub-box -->
+  <path class="flow" d="M 558 328 L 558 340" marker-end="url(#ah)"/>
+  <rect class="b-ai" x="471" y="343" width="174" height="32" rx="7"/>
+  <text class="mono" x="558" y="363" style="fill:var(--ai-ink)">Redis &lt; 2 ms · NIK → xyz</text>
+
+  <path class="flow" d="M 647 285 L 667 285" marker-end="url(#ah)"/>
+
+  <!-- Step 3 -->
+  <rect class="b-fn" x="670" y="242" width="132" height="86" rx="9"/>
+  <text class="t-fn" x="736" y="270">3. Mutation</text>
+  <text class="sub" x="736" y="291">RequestMutation</text>
+  <text class="mono" x="736" y="311">rewrite → /xyz</text>
+
+  <path class="flow" d="M 820 295 L 866 295" marker-end="url(#ah)"/>
+  <text class="mono" x="843" y="284">/xyz</text>
+
+  <!-- Vanilla Backend -->
+  <rect class="b-st" x="870" y="250" width="200" height="90" rx="10"/>
+  <text class="t-ink" x="970" y="280">Vanilla FHIR Store</text>
+  <text class="sub" x="970" y="301">HAPI FHIR / GCP API</text>
+  <text class="mono" x="970" y="321">clean local reference</text>
+
+  <!-- Legend -->
+  <path class="hair" d="M 120 424 H 1000"/>
+  <circle cx="195" cy="454" r="7.5" fill="var(--player)"/>
+  <text class="leg" x="211" y="459">OHS Gateway &amp; AccessChecker plugin</text>
+  <circle cx="485" cy="454" r="7.5" fill="var(--found)"/>
+  <text class="leg" x="501" y="459">In-flight RequestMutation</text>
+  <circle cx="705" cy="454" r="7.5" fill="var(--ai)"/>
+  <text class="leg" x="721" y="459">Redis mapping cache</text>
+  <circle cx="890" cy="454" r="7.5" fill="var(--store)"/>
+  <text class="leg" x="906" y="459">Autonomous FHIR stores</text>
+</svg>

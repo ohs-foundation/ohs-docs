@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OHS Blueprints — Open Health Stack Software Foundation</title>
+<meta name="description" content="Standards-based architectural blueprints, coexistence patterns, and field case studies for Open Health Stack, DHIS2, OpenMRS, and federated national health systems." />
+<meta property="og:title" content="OHS Blueprints — Open Health Stack Software Foundation" />
+<meta property="og:description" content="Architectural patterns and field case studies for hybrid FHIR, DHIS2, OpenMRS, and federated interoperability." />
+<meta name="theme-color" content="#F7FAF8" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css?v=20261230032200" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ohs-mark" viewBox="0 0 32 32"><rect fill="#7262b7" x="1" y="1" width="13.75" height="13.75" rx="3.99"/><rect fill="#0c87a7" x="17.25" y="1" width="13.75" height="13.75" rx="3.99"/><rect fill="#7666b2" x="1" y="17.25" width="13.75" height="13.75" rx="3.99"/><rect fill="#4f3f83" x="17.25" y="17.25" width="13.75" height="13.75" rx="3.99"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.7ZM8.3 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="OHS Blueprints home"><svg><use href="#ohs-mark"/></svg><span>OHS Blueprints</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-docs-back" href="../">← OHS Docs</a>
+      <a href="#blueprints">Blueprints</a>
+      <a href="#landscape">Ecosystem map</a>
+      <a href="#maturity">Maturity</a>
+      <a href="#contribute">Contribute</a>
+      <a class="nav-ext" href="https://labs.ohs.foundation" target="_blank" rel="noopener">Labs <span class="ext-arrow" aria-hidden="true">↗</span></a>
+      <a class="nav-foundation" href="https://ohs.foundation" target="_blank" rel="noopener" title="Open Health Stack Software Foundation">OHS Foundation <span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-foundation-mobile" href="../">← OHS Docs</a>
+      <a class="icon-btn" href="https://discord.gg/sfgUU7AHZT" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg></a>
+      <a class="icon-btn" href="https://github.com/ohs-foundation" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="hero-eyebrow">Open Health Stack Software Foundation · Architecture Blueprints</p>
+      <h1>OHS Blueprints</h1>
+      <p class="hero-lead">Standards-based architectural patterns and field case studies—as global goods—showing how Open Health Stack connects with DHIS2, OpenMRS, and federated national health systems.</p>
+      <div class="hero-stats" aria-label="Catalog summary">
+        <span><b>5</b> blueprints</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span><b>2</b> field-proven</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span><b>1</b> in pilot</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span><b>1</b> reference architecture</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span><b>1</b> concept</span>
+      </div>
+      <div class="ctas">
+        <a class="pill pill-cream" href="#blueprints">Explore blueprints</a>
+        <a class="pill pill-ghost" href="#landscape">View ecosystem map</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="blueprints">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Blueprint catalog</h2>
+          <p>Each blueprint answers a real implementation question, states whether it is a concept, reference architecture, or field-proven, and credits the groups behind live deployments.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter blueprints by maturity status">
+        <button class="chip active" data-f="all">All<span class="count">5</span></button>
+        <button class="chip" data-f="field-proven">Implemented in the field<span class="count">2</span></button>
+        <button class="chip" data-f="pilot">In pilot<span class="count">1</span></button>
+        <button class="chip" data-f="reference">Reference architecture<span class="count">1</span></button>
+        <button class="chip" data-f="concept">Concept<span class="count">1</span></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" aria-label="Search blueprints">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="bp-search" type="search" placeholder="Search by question, system, or group (e.g. DHIS2, Nawi, SATUSEHAT)..." autocomplete="off" />
+        </label>
+        <div class="tag-bar" aria-label="Filter by group or system">
+          <span class="tag-bar-lbl">Filter by system or group</span>
+          <button type="button" class="tag-chip" data-tag="Nawi">Nawi</button>
+          <button type="button" class="tag-chip" data-tag="Palladium">Palladium</button>
+          <button type="button" class="tag-chip" data-tag="Data.FI">Data.FI</button>
+          <button type="button" class="tag-chip" data-tag="SUMMIT Institute for Development">SUMMIT Institute for Development</button>
+          <button type="button" class="tag-chip" data-tag="ICRC">ICRC</button>
+          <button type="button" class="tag-chip" data-tag="Madiro">Madiro</button>
+          <button type="button" class="tag-chip" data-tag="OpenMRS">OpenMRS</button>
+          <button type="button" class="tag-chip" data-tag="OpenFn">OpenFn</button>
+          <button type="button" class="tag-chip" data-tag="DHIS2">DHIS2</button>
+          <button type="button" class="tag-chip" data-tag="OHS FHIR Info Gateway">OHS FHIR Info Gateway</button>
+          <button type="button" class="tag-chip" data-tag="OHS FHIR Data Pipes">OHS FHIR Data Pipes</button>
+          <button type="button" class="tag-chip" data-tag="SATUSEHAT">SATUSEHAT</button>
+          <button type="button" class="tag-clear" id="tag-clear" hidden>Clear filter</button>
+        </div>
+      </div>
+
+      <div class="cards" id="cards">
+      <a class="card featured" href="#/fhir-to-dhis2-openfn" data-id="fhir-to-dhis2-openfn" data-status="field-proven" data-category="Hybrid &amp; Coexistence" data-tags="Nawi|Palladium|OpenFn|Data.FI|OHS FHIR Data Pipes|SQL Data Warehouse|OpenFn|DHIS2|HL7 FHIR R4" data-search="hybrid fhir to dhis2 reporting via openfn how do we connect frontline fhir-native patient care with national dhis2 aggregate reporting without double data entry?
+ fhir data pipes flattens clinical fhir r4 resources into sql indicator tables, and openfn runs scheduled transformation jobs to push verified aggregate payloads into dhis2.
+ hybrid &amp; coexistence data.fi nawi palladium openfn ohs fhir data pipes sql data warehouse openfn dhis2 hl7 fhir r4">
+        <div class="card-media has-img" style="--a:#07858A;--b:#2D86C4"><img class="cover" src="assets/covers/fhir-to-dhis2-openfn.svg" alt="Hybrid FHIR to DHIS2 reporting via OpenFn schematic" loading="lazy"/></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="stage st-field-proven">Implemented in the field</span><span class="bp-id">BP-01</span></div>
+          <h3>Hybrid FHIR to DHIS2 reporting via OpenFn</h3>
+          <p class="card-question">How do we connect frontline FHIR-native patient care with national DHIS2 aggregate reporting without double data entry?
+</p>
+          <p>FHIR Data Pipes flattens clinical FHIR R4 resources into SQL indicator tables, and OpenFn runs scheduled transformation jobs to push verified aggregate payloads into DHIS2.
+</p>
+          <div class="impl-strip"><span class="impl-lbl">Field-implemented by</span><div class="impl-pills"><span class="group-pill">Nawi</span><span class="group-pill">Palladium</span><span class="group-pill">OpenFn</span><span class="project-pill">Data.FI</span></div></div>
+          <div class="card-foot"><span class="label">Data.FI field deployment · OHS Hybrid Architecture</span><span class="arrow" aria-hidden="true">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#/non-fhir-to-fhir-analytics" data-id="non-fhir-to-fhir-analytics" data-status="field-proven" data-category="Hybrid &amp; Coexistence" data-tags="SUMMIT Institute for Development|OpenFn|Non-FHIR Field Collectors|OpenFn|OpenHIM|HL7 FHIR R4|OHS FHIR Data Pipes" data-search="harmonizing non-fhir collectors into fhir analytics how can health programs running legacy non-fhir data collectors adopt standardized sql-on-fhir analytics incrementally before rebuilding frontline apps?
+ transform data from legacy field tools into fhir r4 resources using openfn or openhim, then use ohs fhir data pipes to feed unified population dashboards.
+ hybrid &amp; coexistence  summit institute for development openfn non-fhir field collectors openfn openhim hl7 fhir r4 ohs fhir data pipes">
+        <div class="card-media has-img" style="--a:#D97706;--b:#2D86C4"><img class="cover" src="assets/covers/non-fhir-to-fhir-analytics.svg" alt="Harmonizing Non-FHIR Collectors into FHIR Analytics schematic" loading="lazy"/></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="stage st-field-proven">Implemented in the field</span><span class="bp-id">BP-04</span></div>
+          <h3>Harmonizing Non-FHIR Collectors into FHIR Analytics</h3>
+          <p class="card-question">How can health programs running legacy non-FHIR data collectors adopt standardized SQL-on-FHIR analytics incrementally before rebuilding frontline apps?
+</p>
+          <p>Transform data from legacy field tools into FHIR R4 resources using OpenFn or OpenHIM, then use OHS FHIR Data Pipes to feed unified population dashboards.
+</p>
+          <div class="impl-strip"><span class="impl-lbl">Field-implemented by</span><div class="impl-pills"><span class="group-pill">SUMMIT Institute for Development</span><span class="group-pill">OpenFn</span></div></div>
+          <div class="card-foot"><span class="label">OHS Hybrid Architecture · Incremental Modernization</span><span class="arrow" aria-hidden="true">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#/fhir-openmrs-facade" data-id="fhir-openmrs-facade" data-status="pilot" data-category="Hybrid &amp; Coexistence" data-tags="ICRC|Madiro|OpenMRS|OHS Mobile / KMP FHIR SDK|OHS FHIR Info Gateway|OpenMRS|OpenMRS FHIR2 Module|OHS FHIR Data Pipes" data-search="hybrid fhir + openmrs integration via fhir facade how can offline-first fhir mobile apps and sql-on-fhir analytics coexist with an existing openmrs ehr without replacing its core database?
+ route ohs mobile clients through the ohs fhir info gateway to the openmrs fhir2 r4 facade, while running fhir data pipes against the same fhir endpoint for unified sql analytics.
+ hybrid &amp; coexistence  icrc madiro openmrs ohs mobile / kmp fhir sdk ohs fhir info gateway openmrs openmrs fhir2 module ohs fhir data pipes">
+        <div class="card-media has-img" style="--a:#2D86C4;--b:#5A44C4"><img class="cover" src="assets/covers/fhir-openmrs-facade.svg" alt="Hybrid FHIR + OpenMRS Integration via FHIR Facade schematic" loading="lazy"/></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="stage st-pilot">In pilot</span><span class="bp-id">BP-03</span></div>
+          <h3>Hybrid FHIR + OpenMRS Integration via FHIR Facade</h3>
+          <p class="card-question">How can offline-first FHIR mobile apps and SQL-on-FHIR analytics coexist with an existing OpenMRS EHR without replacing its core database?
+</p>
+          <p>Route OHS mobile clients through the OHS FHIR Info Gateway to the OpenMRS FHIR2 R4 facade, while running FHIR Data Pipes against the same FHIR endpoint for unified SQL analytics.
+</p>
+          <div class="impl-strip is-pilot"><span class="impl-lbl">Developed & piloted by</span><div class="impl-pills"><span class="group-pill">ICRC</span><span class="group-pill">Madiro</span><span class="group-pill">OpenMRS</span><span class="tbc-pill">To be confirmed</span></div></div>
+          <div class="card-foot"><span class="label">OHS Hybrid Architecture · Coexistence with Global Goods</span><span class="arrow" aria-hidden="true">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#/federated-fhir-reference-resolution" data-id="federated-fhir-reference-resolution" data-status="reference" data-category="Federation &amp; Ingress" data-tags="OHS FHIR Info Gateway|HAPI FHIR|Google Cloud Healthcare API|SATUSEHAT|Redis" data-search="cross-server reference resolution in federated fhir platforms how do we synchronize clinical fhir resources across autonomous servers when local resource.id keys differ between nodes?
+ use the ohs fhir info gateway as a stateless perimeter proxy with a custom accesschecker plugin and sub-2ms redis lookup to rewrite local references via canonical business identifiers (illustrated with indonesia&#x27;s satusehat national fhir platform and nik) without modifying backend stores.
+ federation &amp; ingress   ohs fhir info gateway hapi fhir google cloud healthcare api satusehat redis">
+        <div class="card-media has-img" style="--a:#5A44C4;--b:#2D86C4"><img class="cover" src="assets/covers/federated-fhir-reference-resolution.svg" alt="Cross-Server Reference Resolution in Federated FHIR Platforms schematic" loading="lazy"/></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="stage st-reference">Reference architecture</span><span class="bp-id">BP-02</span></div>
+          <h3>Cross-Server Reference Resolution in Federated FHIR Platforms</h3>
+          <p class="card-question">How do we synchronize clinical FHIR resources across autonomous servers when local Resource.id keys differ between nodes?
+</p>
+          <p>Use the OHS FHIR Info Gateway as a stateless perimeter proxy with a custom AccessChecker plugin and sub-2ms Redis lookup to rewrite local references via canonical business identifiers (illustrated with Indonesia&#x27;s SATUSEHAT national FHIR platform and NIK) without modifying backend stores.
+</p>
+          <div class="sys-strip"><span class="sys-pill">OHS FHIR Info Gateway</span><span class="sys-pill">HAPI FHIR</span><span class="sys-pill">Google Cloud Healthcare API</span><span class="sys-pill sys-more">+2</span></div>
+          <div class="card-foot"><span class="label">Community question (LinkedIn) · Federated FHIR Interoperability &amp; Ingress Translation</span><span class="arrow" aria-hidden="true">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#/fhir-dhis2-direct-adaptor" data-id="fhir-dhis2-direct-adaptor" data-status="concept" data-category="Hybrid &amp; Coexistence" data-tags="HL7 FHIR R4|3P FHIR Adaptors|DHIS2|OHS FHIR Info Gateway" data-search="direct fhir-to-dhis2 sync via 3p fhir adaptors when should a deployment connect a fhir server directly to dhis2 through a 3p fhir adaptor versus aggregating via fhir data pipes and openfn?
+ compares direct resource-to-dhis2 tracker adaptors against the field-proven sql warehouse mediator pattern (bp-01) so architects can pick the right fit.
+ hybrid &amp; coexistence   hl7 fhir r4 3p fhir adaptors dhis2 ohs fhir info gateway">
+        <div class="card-media has-img" style="--a:#5A44C4;--b:#5F6368"><img class="cover" src="assets/covers/fhir-dhis2-direct-adaptor.svg" alt="Direct FHIR-to-DHIS2 Sync via 3P FHIR Adaptors schematic" loading="lazy"/></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="stage st-concept">Concept</span><span class="bp-id">BP-05</span></div>
+          <h3>Direct FHIR-to-DHIS2 Sync via 3P FHIR Adaptors</h3>
+          <p class="card-question">When should a deployment connect a FHIR server directly to DHIS2 through a 3P FHIR adaptor versus aggregating via FHIR Data Pipes and OpenFn?
+</p>
+          <p>Compares direct resource-to-DHIS2 Tracker adaptors against the field-proven SQL warehouse mediator pattern (BP-01) so architects can pick the right fit.
+</p>
+          <div class="sys-strip"><span class="sys-pill">HL7 FHIR R4</span><span class="sys-pill">3P FHIR Adaptors</span><span class="sys-pill">DHIS2</span><span class="sys-pill sys-more">+1</span></div>
+          <div class="card-foot"><span class="label">OHS Hybrid Architecture · DHIS2 Coexistence Trade-offs</span><span class="arrow" aria-hidden="true">→</span></div>
+        </div>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="landscape">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Hybrid coexistence landscape</h2>
+          <p>How OHS components complement existing Global Goods—connecting non-FHIR collectors, FHIR-native mobile apps, OpenMRS facades, DHIS2 reporting, and federated registries.</p>
+        </div>
+        <a class="pill pill-sm pill-ghost" href="assets/diagrams/hybrid-landscape.svg" target="_blank" rel="noopener">Open full SVG ↗</a>
+      </div>
+      <div class="landscape-frame">
+        <img src="assets/diagrams/hybrid-landscape.svg" alt="Hybrid coexistence patterns integrating OHS with OpenMRS, DHIS2, OpenFn, OpenHIM, and federated FHIR servers" loading="lazy" />
+      </div>
+      <div class="landscape-pills" aria-label="Jump to blueprint from landscape">
+        <a class="land-pill" href="#/fhir-to-dhis2-openfn"><span class="bp-id">BP-01</span><span>Hybrid FHIR to DHIS2 reporting via OpenFn</span><span class="stage st-field-proven">Field-proven</span></a>
+        <a class="land-pill" href="#/non-fhir-to-fhir-analytics"><span class="bp-id">BP-04</span><span>Harmonizing Non-FHIR Collectors into FHIR Analytics</span><span class="stage st-field-proven">Field-proven</span></a>
+        <a class="land-pill" href="#/fhir-openmrs-facade"><span class="bp-id">BP-03</span><span>Hybrid FHIR + OpenMRS Integration via FHIR Facade</span><span class="stage st-pilot">In pilot</span></a>
+        <a class="land-pill" href="#/federated-fhir-reference-resolution"><span class="bp-id">BP-02</span><span>Cross-Server Reference Resolution in Federated FHIR Platforms</span><span class="stage st-reference">Reference</span></a>
+        <a class="land-pill" href="#/fhir-dhis2-direct-adaptor"><span class="bp-id">BP-05</span><span>Direct FHIR-to-DHIS2 Sync via 3P FHIR Adaptors</span><span class="stage st-concept">Concept</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="maturity">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>How blueprints mature</h2>
+          <p>Patterns often start as a community question on Discord or LinkedIn, mature into a reviewed reference architecture, and graduate to field-proven once implementing groups ship them in production.</p>
+        </div>
+      </div>
+      <div class="steps">
+      <a class="step" href="#blueprints" data-jump="concept"><div class="step-top"><span class="n">01</span><span class="stage st-concept">Concept</span></div><p>Early architectural pattern exploring a community question; open for technical review and pilot partners.</p><div class="count">1 blueprint →</div></a>
+      <a class="step" href="#blueprints" data-jump="reference"><div class="step-top"><span class="n">02</span><span class="stage st-reference">Reference architecture</span></div><p>Reviewed architectural pattern with concrete reference code or deployment configs, ready for field adoption.</p><div class="count">1 blueprint →</div></a>
+      <a class="step" href="#blueprints" data-jump="pilot"><div class="step-top"><span class="n">03</span><span class="stage st-pilot">In pilot</span></div><p>Under active development or field piloting with named partner groups; deployment details may be marked to be confirmed.</p><div class="count">1 blueprint →</div></a>
+      <a class="step" href="#blueprints" data-jump="field-proven"><div class="step-top"><span class="n">04</span><span class="stage st-field-proven">Implemented in the field</span></div><p>Validated in live digital health deployments with named implementing groups and project context.</p><div class="count">2 blueprints →</div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contribute">
+    <div class="wrap involve">
+      <h2>Contribute a blueprint or field tag</h2>
+      <p>Have you deployed one of these patterns in the field, or hit an architectural question across FHIR, DHIS2, OpenMRS, or national registries?</p>
+      <div class="ways">
+        <a class="way" href="https://github.com/ohs-foundation" target="_blank" rel="noopener"><b>Submit a blueprint PR</b><span>Copy <code>blueprints/_template.md</code> and propose a pattern or trade-off analysis.</span><i>GitHub ↗</i></a>
+        <a class="way" href="https://discord.gg/sfgUU7AHZT" target="_blank" rel="noopener"><b>Tag a field implementation</b><span>Share the implementing partners, project name, and walkthrough video.</span><i>Discord ↗</i></a>
+        <a class="way" href="https://docs.ohs.foundation/overview/solutions-and-pathways/" target="_blank" rel="noopener"><b>Read adoption pathways</b><span>Explore OHS Player, SDKs, Data Pipes, and Coexistence docs.</span><i>docs.ohs.foundation ↗</i></a>
+        <a class="way" href="https://ohs.foundation/community.html#events" target="_blank" rel="noopener"><b>Join a community call</b><span>Present a field case study or walk through an open design question.</span><i>Community calendar ↗</i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px"><svg width="18" height="18"><use href="#ohs-mark"/></svg>Open Health Stack Software Foundation · a project of the Linux Foundation</div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap"><a href="../">OHS Docs</a><a href="https://ohs.foundation" target="_blank" rel="noopener">ohs.foundation</a><a href="https://labs.ohs.foundation" target="_blank" rel="noopener">Labs</a><a href="https://github.com/ohs-foundation" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+  <div class="scrim" data-close></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded architecture diagram">
+  <div class="lightbox-scrim" data-lb-close></div>
+  <div class="lightbox-box">
+    <div class="lightbox-head">
+      <span id="lb-cap">Architecture diagram</span>
+      <button type="button" class="x" data-lb-close aria-label="Close diagram">×</button>
+    </div>
+    <div class="lightbox-body"><img id="lb-img" src="" alt="" /></div>
+  </div>
+</div>
+
+<template id="body-fhir-to-dhis2-openfn"><div class="video-wrap"><div class="video"><iframe src="https://www.loom.com/embed/3cbdb4e7c1a5441dbb0ca743d7c5392a" title="Walkthrough: Data Integration Workflow with FHIR Data Pipes and OpenFn" webkitallowfullscreen mozallowfullscreen allowfullscreen loading="lazy"></iframe></div><div class="video-bar"><div><b>Walkthrough: Data Integration Workflow with FHIR Data Pipes and OpenFn</b><span>Demonstrates pushing clinical FHIR resources through FHIR Data Pipes into an SQL data warehouse and automating indicator submission into DHIS2 with OpenFn.</span></div><a class="arch-btn" href="https://www.loom.com/share/3cbdb4e7c1a5441dbb0ca743d7c5392a?sid=022bef88-b9de-4f5f-849f-4fea7efaa742" target="_blank" rel="noopener">Open on Loom ↗</a></div></div><div class="kpis"><div class="kpi"><b>Field-proven</b><span>Implemented by Nawi and Palladium with OpenFn under the Data.FI project</span></div><div class="kpi"><b>SQL-on-FHIR</b><span>Flattens nested clinical FHIR resources into relational indicator tables first</span></div><div class="kpi"><b>Zero double entry</b><span>Automates monthly aggregate reporting from patient-level care records to DHIS2</span></div></div>
+<div class="block"><div class="label">The question</div><div class="block-main"><h3>Bridging patient-level care and national aggregate reporting</h3><p>Ministries of health and implementing partners increasingly capture longitudinal, patient-centered care in HL7 FHIR—often using offline-first mobile apps—while national health management information systems (HMIS) rely on <strong>DHIS2</strong> for monthly aggregate reporting.</p>
+<p>Asking clinic teams to enter patient visits into a mobile EMR and then re-tally monthly figures into DHIS2 introduces reporting delays, transcription errors, and staff burden. At the same time, pushing raw nested FHIR JSON bundles directly into DHIS2 aggregate endpoints makes denominator logic and auditability brittle.</p></div></div>
+<div class="block"><div class="label">Architecture</div><div class="block-main"><h3>FHIR Data Pipes + SQL warehouse + OpenFn</h3><figure class="arch-figure"><div class="arch-stage"><img src="assets/diagrams/fhir-to-dhis2-openfn-arch.svg" alt="Hybrid FHIR to DHIS2 reporting via OpenFn" loading="lazy"/></div><div class="arch-bar"><figcaption>Clinical FHIR resources flow through FHIR Data Pipes into a SQL warehouse before OpenFn submits aggregate indicator payloads to DHIS2.</figcaption><div class="arch-actions"><button type="button" class="arch-btn" data-zoom-img="assets/diagrams/fhir-to-dhis2-openfn-arch.svg" data-zoom-cap="Clinical FHIR resources flow through FHIR Data Pipes into a SQL warehouse before OpenFn submits aggregate indicator payloads to DHIS2.">Expand diagram</button><a class="arch-btn" href="assets/diagrams/fhir-to-dhis2-openfn-arch.svg" target="_blank" rel="noopener">Open SVG ↗</a></div></div></figure>
+<ol>
+<li><strong>Clinical capture &amp; storage</strong>: Frontline care applications synchronize FHIR R4 resources (Patients, Encounters, Observations, Immunizations) through the OHS FHIR Info Gateway into a standard FHIR server.</li>
+<li><strong>Flattening via FHIR Data Pipes</strong>: OHS FHIR Data Pipes executes declarative <strong>SQL-on-FHIR</strong> ViewDefinitions in batch or streaming mode, producing clean relational tables in a SQL data warehouse (such as PostgreSQL).</li>
+<li><strong>Dual-purpose warehouse</strong>: Population health dashboards (such as Apache Superset) and data science notebooks query those SQL tables directly, without loading the transactional FHIR server.</li>
+<li><strong>Automated DHIS2 submission via OpenFn</strong>: OpenFn triggers scheduled workflow jobs against the SQL warehouse indicators, maps clinic codes and data elements to DHIS2 metadata, and posts <code>dataValueSets</code> into DHIS2.</li>
+</ol></div></div>
+<div class="block"><div class="label">Pattern comparison</div><div class="block-main"><h3>Why mediate via a SQL warehouse before OpenFn?</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Mechanism</th>
+<th>Strengths</th>
+<th>Trade-offs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Pipes + SQL + OpenFn (This blueprint)</strong></td>
+<td>Flatten FHIR to SQL views first, then run OpenFn jobs to DHIS2</td>
+<td>Auditable SQL indicator logic; powers BI dashboards from the same tables; resilient retry and scheduling in OpenFn</td>
+<td>Adds a warehouse hop; best suited for aggregate and periodic reporting rather than sub-second Tracker sync</td>
+</tr>
+<tr>
+<td><strong>Direct 3P FHIR-to-DHIS2 adaptor</strong></td>
+<td>Mediator translates incoming FHIR Bundles straight to DHIS2 Tracker/Events</td>
+<td>Useful for individual-level event mirroring without a warehouse</td>
+<td>Harder to express cohort denominators across longitudinal visits (see BP-05)</td>
+</tr>
+<tr>
+<td><strong>Manual tally &amp; DHIS2 entry</strong></td>
+<td>Clinicians re-enter summary counts at month end</td>
+<td>Zero integration engineering</td>
+<td>High staff burden, lag, and reconciliation drift</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="block"><div class="label">Field implementation</div><div class="block-main"><h3>Data.FI deployment by Nawi and Palladium</h3><p>This pattern has been implemented in the field by <strong>Nawi</strong> and <strong>Palladium</strong> using <strong>OpenFn</strong> as part of the <strong>Data.FI</strong> project:</p>
+<ul>
+<li><strong>Shared SQL contract</strong>: Separating FHIR extraction (<code>fhir-data-pipes</code>) from DHIS2 API orchestration (<code>OpenFn</code>) lets clinical informaticists own SQL-on-FHIR indicator definitions while integration engineers manage DHIS2 org-unit mappings, credentials, and retry queues in OpenFn.</li>
+<li><strong>Observable runs</strong>: Each OpenFn run logs the exact SQL query window and DHIS2 import summary, giving country M&amp;E teams clear reconciliation trails between patient records and national HMIS totals.</li>
+</ul></div></div>
+<div class="block"><div class="label">Trade-offs &amp; caveats</div><div class="block-main"><h3>Real-world constraints to plan for</h3><ul>
+<li><strong>Not a silver bullet for legacy data quality</strong>: Standardizing pipelines in FHIR and SQL surfaces missing codes, duplicate facilities, or incomplete clinical fields—teams still need data-quality governance at the point of care.</li>
+<li><strong>Org-unit &amp; metadata drift</strong>: DHIS2 data element IDs, category option combos, and org-unit hierarchies change over time; maintain versioned mapping tables in OpenFn or the SQL warehouse.</li>
+<li><strong>Incremental watermarks</strong>: Configure idempotent time-window queries in OpenFn so retries never double-count encounters in DHIS2.</li>
+</ul></div></div></template>
+<template id="body-non-fhir-to-fhir-analytics"><div class="kpis"><div class="kpi"><b>Incremental</b><span>Standardize backend analytics first while field teams keep existing tools</span></div><div class="kpi"><b>Unified SQL</b><span>Combine legacy program data and new FHIR-native apps in one ViewDefinition schema</span></div><div class="kpi"><b>Field-proven</b><span>Implemented by multiple programs including SUMMIT Institute for Development via OpenFn</span></div></div>
+<div class="block"><div class="label">The question</div><div class="block-main"><h3>Transitioning from program silos without a big-bang rewrite</h3><p>Most digital health ecosystems start with custom or non-FHIR data collection apps tied to vertical disease programs. Rebuilding every frontline application at once is rarely realistic—yet ministries and partners still need cross-program, patient-centric analytics and a gradual path toward FHIR standards.</p></div></div>
+<div class="block"><div class="label">Architecture</div><div class="block-main"><h3>3P Harmonization into a Shared FHIR Store</h3><figure class="arch-figure"><div class="arch-stage"><img src="assets/diagrams/non-fhir-to-fhir-analytics-arch.svg" alt="Harmonizing Non-FHIR Collectors into FHIR Analytics" loading="lazy"/></div><div class="arch-bar"><figcaption>Non-FHIR collectors are mapped into FHIR R4 via OpenFn or OpenHIM, joining FHIR-native apps inside one SQL-on-FHIR warehouse.</figcaption><div class="arch-actions"><button type="button" class="arch-btn" data-zoom-img="assets/diagrams/non-fhir-to-fhir-analytics-arch.svg" data-zoom-cap="Non-FHIR collectors are mapped into FHIR R4 via OpenFn or OpenHIM, joining FHIR-native apps inside one SQL-on-FHIR warehouse.">Expand diagram</button><a class="arch-btn" href="assets/diagrams/non-fhir-to-fhir-analytics-arch.svg" target="_blank" rel="noopener">Open SVG ↗</a></div></div></figure>
+<ol>
+<li><strong>Keep existing collectors running</strong>: Frontline workers continue using deployed non-FHIR mobile or web tools writing to their existing database.</li>
+<li><strong>Harmonize to FHIR via 3P mapping tools</strong>: Integration platforms such as <strong>OpenFn</strong>, <strong>OpenHIM</strong>, or custom ETL jobs map incoming records into standard FHIR R4 <code>Patient</code>, <code>Encounter</code>, and <code>Observation</code> resources.</li>
+<li><strong>Coexist with new FHIR-native apps</strong>: New mobile workflows built on OHS SDKs sync straight to the same central FHIR server through the OHS FHIR Info Gateway.</li>
+<li><strong>Single analytics pipeline</strong>: <strong>FHIR Data Pipes</strong> flattens both legacy-derived and FHIR-native records using shared SQL-on-FHIR ViewDefinitions, powering unified dashboards and notebooks.</li>
+</ol></div></div>
+<div class="block"><div class="label">Reality check &amp; caveats</div><div class="block-main"><h3>Honest limits of hybrid harmonization</h3><ul>
+<li><strong>Won't automatically fix legacy data quality</strong>: Moving records into FHIR promotes consistent structure and richer longitudinal analysis, but missing identifiers, free-text fields, or unstandardized codes in source tools still require cleaning rules during mapping.</li>
+<li><strong>Deterministic identifiers</strong>: Define consistent <code>Resource.identifier</code> rules in the OpenFn/OpenHIM mapper so repeated syncs update existing patients rather than creating duplicates.</li>
+</ul></div></div>
+<div class="block"><div class="label">Field implementations</div><div class="block-main"><h3>Adopted across multiple programs</h3><p>This pattern has been implemented by multiple teams in the digital health ecosystem—including <strong>SUMMIT Institute for Development</strong> harmonizing non-FHIR field data into FHIR using <strong>OpenFn</strong>—as a practical bridge toward longitudinal patient analytics without disrupting existing frontline collection tools.</p>
+<p>If your organization also runs a non-FHIR-to-FHIR pipeline feeding SQL-on-FHIR analytics, open an issue or pull request to add your group tag and share open mapping templates.</p></div></div></template>
+<template id="body-fhir-openmrs-facade"><div class="kpis"><div class="kpi"><b>FHIR2 R4</b><span>Standard REST facade (/openmrs/ws/fhir2/R4) without changing core OpenMRS tables</span></div><div class="kpi"><b>Two-way sync</b><span>Supports offline-first mobile capture alongside existing hospital EHR workflows</span></div><div class="kpi"><b>In pilot (TBC)</b><span>Believed to be developed and piloted by ICRC, Madiro, and OpenMRS (to be confirmed)</span></div></div>
+<div class="block"><div class="label">The question</div><div class="block-main"><h3>Extending OpenMRS without replacing the hospital EHR</h3><p>Many national and hospital deployments already run <strong>OpenMRS</strong> as their facility-level electronic medical record (EMR), backed by MySQL and localized clinical concept dictionaries. Teams want to deploy offline-capable community health apps built with Open Health Stack SDKs—and run modern SQL-on-FHIR indicator pipelines—without ripping out OpenMRS or duplicating patient records in an unlinked database.</p></div></div>
+<div class="block"><div class="label">Architecture</div><div class="block-main"><h3>Info Gateway + OpenMRS FHIR2 Facade + Data Pipes</h3><figure class="arch-figure"><div class="arch-stage"><img src="assets/diagrams/fhir-openmrs-facade-arch.svg" alt="Hybrid FHIR + OpenMRS Integration via FHIR Facade" loading="lazy"/></div><div class="arch-bar"><figcaption>OHS mobile apps sync through Info Gateway to the OpenMRS FHIR2 R4 facade, while FHIR Data Pipes exports relational tables for analytics.</figcaption><div class="arch-actions"><button type="button" class="arch-btn" data-zoom-img="assets/diagrams/fhir-openmrs-facade-arch.svg" data-zoom-cap="OHS mobile apps sync through Info Gateway to the OpenMRS FHIR2 R4 facade, while FHIR Data Pipes exports relational tables for analytics.">Expand diagram</button><a class="arch-btn" href="assets/diagrams/fhir-openmrs-facade-arch.svg" target="_blank" rel="noopener">Open SVG ↗</a></div></div></figure>
+<ol>
+<li><strong>Standard FHIR facade on OpenMRS</strong>: The OpenMRS <strong>FHIR2 module</strong> exposes an HL7 FHIR R4 REST API (<code>/openmrs/ws/fhir2/R4</code>) directly over the OpenMRS domain model and MySQL database.</li>
+<li><strong>Scoped frontline sync</strong>: Mobile clients built with the Kotlin Multiplatform / Android FHIR SDK sync through the <strong>OHS FHIR Info Gateway</strong>, which enforces SMART-on-FHIR / OIDC access rules and patient-list boundaries before forwarding requests to the OpenMRS FHIR2 endpoint.</li>
+<li><strong>Analytics without touching OpenMRS SQL</strong>: <strong>FHIR Data Pipes</strong> reads standardized FHIR resources from the FHIR2 facade (or a mirrored FHIR cache) and materializes flat SQL-on-FHIR tables for Superset dashboards and data science notebooks.</li>
+</ol></div></div>
+<div class="block"><div class="label">Design considerations</div><div class="block-main"><h3>Practical integration checkpoints</h3><ul>
+<li><strong>Resource &amp; search parameter coverage</strong>: Verify which FHIR R4 search parameters (<code>_lastUpdated</code>, <code>_include</code>, patient compartment filters) the deployed version of the OpenMRS FHIR2 module supports before finalizing mobile sync queries.</li>
+<li><strong>Concept dictionary alignment</strong>: OpenMRS relies heavily on CIEL / site-specific concept IDs inside Observations and Encounters. Publish clear Questionnaire-to-concept code mappings so mobile forms map cleanly to OpenMRS concepts.</li>
+<li><strong>Read load isolation</strong>: Schedule FHIR Data Pipes batch extraction during off-peak facility hours—or extract from a read replica / dedicated FHIR mirror—so analytical queries never contend with clinic point-of-care workflows.</li>
+</ul></div></div>
+<div class="block"><div class="label">Pilot status (TBC)</div><div class="block-main"><h3>ICRC, Madiro, and OpenMRS</h3><p>This architecture reflects the documented OpenMRS coexistence pattern in OHS docs and is verifiable locally with the OpenMRS Docker Compose test server. It is understood to have been developed by <strong>ICRC</strong>, <strong>Madiro</strong>, and <strong>OpenMRS</strong> and is currently being piloted—though the exact deployment scope and production status are <strong>to be confirmed</strong>.</p>
+<p>If you are involved in this pilot or have shipped OHS + OpenMRS FHIR2 in live clinics, open an issue or pull request to confirm the partner tags and share deployment metrics.</p></div></div></template>
+<template id="body-federated-fhir-reference-resolution"><div class="kpis"><div class="kpi"><b>&lt; 2 ms</b><span>Redis key-value reference resolution on the synchronous ingress path</span></div><div class="kpi"><b>&lt; 5 ms</b><span>Total gateway translation overhead without modifying client apps or target stores</span></div><div class="kpi"><b>Zero</b><span>Backend FHIR engine modifications required (works with HAPI FHIR and Cloud Healthcare API)</span></div></div>
+<div class="block"><div class="label">1. Problem statement</div><div class="block-main"><h3>The Broken Reference Dilemma</h3><blockquote>
+<p><strong>Illustrative Country Context (Indonesia):</strong> This architecture applies to any federated FHIR ecosystem. Throughout this blueprint, <strong>Indonesia</strong> is used as a concrete example with the following national terms:</p>
+<ul>
+<li><strong>Puskesmas</strong>: Primary care clinics (Indonesia's public community health centers).</li>
+<li><strong>SATUSEHAT</strong>: Indonesia's National FHIR platform, operated by the Ministry of Health.</li>
+<li><strong>NIK</strong>: Indonesia's National Identity Number, used as the canonical business identifier across nodes.</li>
+</ul>
+</blockquote>
+<p>In a federated healthcare ecosystem—such as a national or regional FHIR data-sharing network connecting hospitals, primary care clinics (e.g., <strong>Puskesmas</strong> in Indonesia), and public health registries—independent FHIR servers maintain autonomous databases.</p>
+<p>A fundamental constraint of HL7 FHIR is:</p>
+<ul>
+<li><strong>Logical Resource IDs</strong> (<code>Resource.id</code>) are ephemeral and server-local.</li>
+<li><strong>Business Identifiers</strong> (<code>Resource.identifier</code>) are persistent and canonical across organizational boundaries.</li>
+</ul>
+<p>When an electronic medical record (EMR) or server node <strong>Server A</strong> synchronizes clinical data (such as an <code>Encounter</code>, <code>Observation</code>, or <code>Condition</code>) to <strong>Server B</strong>:</p>
+<ol>
+<li>The resource on Server A references a local actor, e.g., <code>Encounter.participant.individual.reference = "Practitioner/abc"</code>.</li>
+<li>That same practitioner exists on Server B, but was assigned a different local database key, e.g., <code>Practitioner/xyz</code>.</li>
+<li>If Server A submits the <code>Encounter</code> as-is, Server B rejects the payload with <code>400 Bad Request</code> or <code>422 Unprocessable Entity</code> due to a referential integrity violation (<code>Practitioner/abc</code> does not exist on Server B).</li>
+</ol>
+<p>Attempting to coordinate auto-increment IDs or global UUIDs across independent systems violates server encapsulation and introduces brittle multi-master database synchronization challenges.</p></div></div>
+<div class="block"><div class="label">2. Pattern comparison</div><div class="block-main"><h3>Three approaches to cross-server references</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Mechanism</th>
+<th>Best Used When</th>
+<th>Trade-offs &amp; Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Conditional References</strong></td>
+<td>Client submits a transaction bundle with <code>reference:</code> <code>"Practitioner?identifier=system&#124;value"</code>.</td>
+<td>Target server natively supports conditional reference resolution during transaction processing.</td>
+<td>Increases backend CPU/DB lookup load on every bundle; requires modifying client serializers; may fail on non-transactional endpoints.</td>
+</tr>
+<tr>
+<td><strong>2. Logical / Identifier-Only References</strong></td>
+<td>Resource omits literal reference and populates <code>Reference.identifier</code> (<code>system</code>, <code>value</code>).</td>
+<td>Cross-border or cross-institutional query where target servers do not enforce local foreign keys.</td>
+<td>Breaks chained search queries (<code>Encounter?participant=Practitioner/123</code>), reverse includes (<code>_revinclude</code>), and standard UI resource link resolution.</td>
+</tr>
+<tr>
+<td><strong>3. Perimeter Ingress Translation (Recommended)</strong></td>
+<td>An ingress reverse proxy or mediator intercepts payloads, resolves the canonical identifier, and rewrites local IDs in-flight.</td>
+<td>High-throughput federated sync, heterogeneous FHIR engines, and zero-modification backend deployments.</td>
+<td>Requires a low-latency key-value mapping cache (e.g., Redis) and out-of-band master registry pre-seeding.</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="block"><div class="label">3. Reference architecture</div><div class="block-main"><h3>Perimeter Translation via OHS FHIR Info Gateway</h3><p>The recommended approach in the Open Health Stack (OHS) ecosystem utilizes the <strong>OHS FHIR Info Gateway</strong> (<code>fhir-gateway</code>) as an ingress translation proxy positioned immediately in front of the backend FHIR store (e.g., HAPI FHIR or Google Cloud Healthcare API).</p>
+<figure class="arch-figure"><div class="arch-stage"><img src="assets/diagrams/federated-fhir-reference-resolution-ingress.svg" alt="Cross-Server Reference Resolution in Federated FHIR Platforms" loading="lazy"/></div><div class="arch-bar"><figcaption>Top: direct sync fails with 400/422 due to mismatched local IDs. Bottom: OHS FHIR Info Gateway rewrites references in-flight using Redis.</figcaption><div class="arch-actions"><button type="button" class="arch-btn" data-zoom-img="assets/diagrams/federated-fhir-reference-resolution-ingress.svg" data-zoom-cap="Top: direct sync fails with 400/422 due to mismatched local IDs. Bottom: OHS FHIR Info Gateway rewrites references in-flight using Redis.">Expand diagram</button><a class="arch-btn" href="assets/diagrams/federated-fhir-reference-resolution-ingress.svg" target="_blank" rel="noopener">Open SVG ↗</a></div></div></figure>
+<h3>Design principles</h3>
+<ul>
+<li><strong>The Golden Business Identifier</strong>: All practitioners across all nodes share an authoritative canonical identifier populated in <code>Practitioner.identifier</code>. In our Indonesia example, this is the SATUSEHAT (National FHIR platform) Practitioner ID or <strong>NIK</strong> (<code>https://fhir.kemkes.go.id/id/nik</code>).</li>
+<li><strong>Stateless Ingress Proxying</strong>: The gateway remains stateless and performant. It does not perform multi-step REST orchestrations or external network calls on the synchronous data ingestion path.</li>
+<li><strong>Decoupled Control &amp; Data Planes</strong>: Master data reconciliation occurs out-of-band. Practitioners are synchronized asynchronously, ensuring the gateway's local cache is always warm.</li>
+</ul></div></div>
+<div class="block"><div class="label">4. Implementation</div><div class="block-main"><h3>Custom OHS AccessChecker Plugin &amp; Redis Mapping</h3><h3>Ingress Interceptor with RequestMutation</h3>
+<p>The OHS FHIR Info Gateway provides an <code>AccessChecker</code> Plugin Framework that intercepts incoming REST payloads and performs in-flight resource mutation via <code>RequestMutation</code> prior to forwarding them to the backend FHIR store:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">JAVA</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="language-java">package org.openhealthstack.gateway.plugin.interceptor;
+
+import ca.uhn.fhir.rest.api.RestOperationTypeEnum;
+import com.google.common.base.Strings;
+import org.hl7.fhir.r4.model.Bundle;
+import org.hl7.fhir.r4.model.Encounter;
+import org.hl7.fhir.r4.model.Reference;
+import org.hl7.fhir.r4.model.Resource;
+import org.openhealthstack.gateway.accesschecker.AccessChecker;
+import org.openhealthstack.gateway.accesschecker.AccessDecision;
+import org.openhealthstack.gateway.accesschecker.AllowedAccessDecision;
+import org.openhealthstack.gateway.accesschecker.RequestDetailsReader;
+import org.openhealthstack.gateway.accesschecker.RequestMutation;
+
+import java.util.Optional;
+
+public class ReferenceTranslationAccessChecker implements AccessChecker {
+
+  private final IdMappingService mappingService;
+
+  public ReferenceTranslationAccessChecker(IdMappingService mappingService) {
+    this.mappingService = mappingService;
+  }
+
+  @Override
+  public AccessDecision checkAccess(RequestDetailsReader requestDetails) {
+    // Allow request passage to inspection
+    return new AllowedAccessDecision();
+  }
+
+  @Override
+  public RequestMutation getRequestMutation(RequestDetailsReader requestDetails) {
+    RestOperationTypeEnum op = requestDetails.getRestOperationType();
+    if (op != RestOperationTypeEnum.CREATE
+        &amp;&amp; op != RestOperationTypeEnum.UPDATE
+        &amp;&amp; op != RestOperationTypeEnum.TRANSACTION) {
+      return RequestMutation.builder().build();
+    }
+
+    Resource resource = requestDetails.getResource();
+    if (resource == null) {
+      return RequestMutation.builder().build();
+    }
+
+    boolean mutated = false;
+    if (resource instanceof Encounter) {
+      mutated = rewriteEncounter((Encounter) resource);
+    } else if (resource instanceof Bundle) {
+      mutated = rewriteBundle((Bundle) resource);
+    }
+
+    if (mutated) {
+      return RequestMutation.builder().resource(resource).build();
+    }
+    return RequestMutation.builder().build();
+  }
+
+  private boolean rewriteEncounter(Encounter encounter) {
+    boolean modified = false;
+    for (Encounter.EncounterParticipantComponent participant : encounter.getParticipant()) {
+      Reference ref = participant.getIndividual();
+      if (ref != null &amp;&amp; ref.hasReference() &amp;&amp; ref.getReference().startsWith(&quot;Practitioner/&quot;)) {
+        String sourceLocalId = ref.getReference().substring(&quot;Practitioner/&quot;.length());
+        Optional&lt;String&gt; targetLocalId =
+            mappingService.resolveTargetId(&quot;Practitioner&quot;, sourceLocalId);
+        if (targetLocalId.isPresent()) {
+          ref.setReference(&quot;Practitioner/&quot; + targetLocalId.get());
+          modified = true;
+        }
+      }
+    }
+    return modified;
+  }
+
+  private boolean rewriteBundle(Bundle bundle) {
+    boolean modified = false;
+    for (Bundle.BundleEntryComponent entry : bundle.getEntry()) {
+      if (entry.hasResource() &amp;&amp; entry.getResource() instanceof Encounter) {
+        if (rewriteEncounter((Encounter) entry.getResource())) {
+          modified = true;
+        }
+      }
+    }
+    return modified;
+  }
+}
+</code></pre></div>
+<h3>Caching &amp; Resolution Service</h3>
+<p>The <code>IdMappingService</code> queries an in-memory key-value store (e.g., Redis cluster) using a composite key:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">TEXT</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="language-text">Redis Key:   map:practitioner:server_a:abc        -&gt;  Value: xyz
+</code></pre></div>
+<p>Alternatively, when resolving directly by canonical national identifier (NIK):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">TEXT</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="language-text">Redis Key:   practitioner:nik:3171234567890001   -&gt;  Value: xyz
+</code></pre></div>
+<p>Querying local memory or Redis ensures reference resolution completes in under 2 milliseconds, maintaining gateway proxy performance.</p></div></div>
+<div class="block"><div class="label">5. Operational caveats</div><div class="block-main"><h3>Four production risks and mitigations</h3><p>Deploying reference mutation inside a reverse proxy requires addressing four critical operational caveats:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Caveat</th>
+<th>Impact &amp; Risk</th>
+<th>Mitigation Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. The "Missing Record" Latency Trap</strong></td>
+<td>Holding the gateway thread to query a national registry (e.g., SATUSEHAT) and execute a <code>POST /Practitioner</code> when a record is missing on Server B causes timeouts, connection pool exhaustion, and cascading failures under load.</td>
+<td>Strictly decouple creation from ingestion. The Gateway must fail fast (<code>422 Unprocessable Entity</code> with <code>OperationOutcome</code>: Practitioner <code>[NIK]</code> not registered on target server) or forward to an asynchronous dead-letter queue.</td>
+</tr>
+<tr>
+<td><strong>2. Bundle Traversal Overhead</strong></td>
+<td>Clinical data frequently syncs as 50+ resource transaction bundles. Full deserialization, traversal, mutation, and re-serialization of every nested node adds CPU and GC pressure.</td>
+<td>Restrict traversal strictly to targeted resource types (<code>Encounter</code>, <code>Observation</code>, <code>Procedure</code>, <code>Immunization</code>). Utilize streaming JSON parsers (e.g., Jackson tree mutation) where possible.</td>
+</tr>
+<tr>
+<td><strong>3. Cache Invalidation &amp; Stale Mappings</strong></td>
+<td>If a practitioner's master identity merges, updates, or splits in the national registry, a stale cache routes references to deprecated local IDs.</td>
+<td>Configure conservative TTLs on mapping keys (e.g., 2–6 hours) and subscribe the cache to Change Data Capture (CDC) or webhook events from Server B's practitioner store.</td>
+</tr>
+<tr>
+<td><strong>4. Cryptographic Signature Invalidation</strong></td>
+<td>Modifying JSON bytes in-flight breaks digital signatures or hashes attached to clinical documents (e.g., signed <code>Composition</code> or FHIR <code>Provenance</code>).</td>
+<td>Verify cryptographic signatures at the envelope/transport level before gateway entry, or record the original reference inside <code>Provenance.entity</code> while rewriting operational pointers.</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="block"><div class="label">6. Operational blueprint</div><div class="block-main"><h3>End-to-End Control Plane &amp; Data Plane</h3><figure class="arch-figure"><div class="arch-stage"><img src="assets/diagrams/federated-fhir-reference-resolution-ops.svg" alt="Cross-Server Reference Resolution in Federated FHIR Platforms" loading="lazy"/></div><div class="arch-bar"><figcaption>Control plane pre-seeding from SATUSEHAT and sub-5ms data plane ingress rewriting</figcaption><div class="arch-actions"><button type="button" class="arch-btn" data-zoom-img="assets/diagrams/federated-fhir-reference-resolution-ops.svg" data-zoom-cap="Control plane pre-seeding from SATUSEHAT and sub-5ms data plane ingress rewriting">Expand diagram</button><a class="arch-btn" href="assets/diagrams/federated-fhir-reference-resolution-ops.svg" target="_blank" rel="noopener">Open SVG ↗</a></div></div></figure>
+<p>For robust production operations in federated deployments:</p>
+<ol>
+<li><strong>Pre-Seeding</strong>: Practitioner identities are mirrored to Server B asynchronously via background control-plane workers from the national health provider registry (for example, Indonesia's <strong>SATUSEHAT</strong> National FHIR platform).</li>
+<li><strong>Cache Warming</strong>: The mapping cache (<code>NIK -&gt; Server B ID</code>) is populated and refreshed continuously out-of-band.</li>
+<li><strong>Ingress Rewriting</strong>: The OHS FHIR Info Gateway smoothly translates incoming clinical references at sub-5ms latency without requiring modifications to client applications or the backend FHIR store.</li>
+</ol></div></div></template>
+<template id="body-fhir-dhis2-direct-adaptor"><div class="kpis"><div class="kpi"><b>Case-level</b><span>Target fit for individual DHIS2 Tracker events and longitudinal case notifications</span></div><div class="kpi"><b>Decision guide</b><span>Clarifies when to choose direct adaptors vs. BP-01 Data Pipes + OpenFn</span></div><div class="kpi"><b>Concept</b><span>Seeking field benchmarks and open reference adaptor configurations</span></div></div>
+<div class="block"><div class="label">The question</div><div class="block-main"><h3>Direct event sync vs. warehouse-mediated aggregation</h3><p>Teams connecting a FHIR R4 server to DHIS2 generally face a fork in the road: deploy a <strong>3P FHIR-to-DHIS2 adaptor</strong> (or mediator) that maps FHIR resources directly into DHIS2 APIs, or route FHIR data through <strong>FHIR Data Pipes</strong> into a SQL warehouse and push aggregates with <strong>OpenFn</strong> (see <a href="#/fhir-to-dhis2-openfn">BP-01</a>).</p></div></div>
+<div class="block"><div class="label">Architecture</div><div class="block-main"><h3>Comparing both tracks</h3><figure class="arch-figure"><div class="arch-stage"><img src="assets/diagrams/fhir-dhis2-direct-adaptor-arch.svg" alt="Direct FHIR-to-DHIS2 Sync via 3P FHIR Adaptors" loading="lazy"/></div><div class="arch-bar"><figcaption>Side-by-side comparison of direct 3P FHIR-to-DHIS2 adaptors (Track A) versus SQL warehouse mediation with Data Pipes + OpenFn (Track B / BP-01).</figcaption><div class="arch-actions"><button type="button" class="arch-btn" data-zoom-img="assets/diagrams/fhir-dhis2-direct-adaptor-arch.svg" data-zoom-cap="Side-by-side comparison of direct 3P FHIR-to-DHIS2 adaptors (Track A) versus SQL warehouse mediation with Data Pipes + OpenFn (Track B / BP-01).">Expand diagram</button><a class="arch-btn" href="assets/diagrams/fhir-dhis2-direct-adaptor-arch.svg" target="_blank" rel="noopener">Open SVG ↗</a></div></div></figure></div></div>
+<div class="block"><div class="label">Decision matrix</div><div class="block-main"><h3>Choosing between Track A and Track B</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Track A: Direct 3P FHIR Adaptor (This concept)</th>
+<th>Track B: Data Pipes + SQL + OpenFn (BP-01 Field-proven)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary DHIS2 target</strong></td>
+<td>DHIS2 Tracker / individual case events (<code>/api/tracker</code>)</td>
+<td>DHIS2 Aggregate <code>dataValueSets</code> (monthly/weekly HMIS)</td>
+</tr>
+<tr>
+<td><strong>Transformation model</strong></td>
+<td>Event-driven resource mapping (Subscription / webhook)</td>
+<td>Batch SQL-on-FHIR ViewDefinitions + SQL aggregation</td>
+</tr>
+<tr>
+<td><strong>Cross-visit denominators</strong></td>
+<td>Hard inside stateless per-resource mappers</td>
+<td>Natural in SQL (<code>COUNT DISTINCT</code>, cohort windows)</td>
+</tr>
+<tr>
+<td><strong>Infrastructure footprint</strong></td>
+<td>Adaptor / mediator service between FHIR &amp; DHIS2</td>
+<td>Requires FHIR Data Pipes + SQL warehouse + OpenFn</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="block"><div class="label">Caveats &amp; failure modes</div><div class="block-main"><h3>What to watch for in direct adaptors</h3><ul>
+<li><strong>ID &amp; OrgUnit reconciliation</strong>: Every incoming <code>Patient</code>, <code>Location</code>, and coded <code>Observation</code> must map cleanly to DHIS2 Tracked Entity Instance (TEI) UIDs, OrgUnits, and OptionSets—otherwise DHIS2 rejects imports silently or creates duplicate TEIs.</li>
+<li><strong>Metadata drift</strong>: Changes to DHIS2 program stages or mandatory attributes require coordinated updates to the adaptor mapping spec.</li>
+<li><strong>Auditability</strong>: Unlike a SQL warehouse where M&amp;E teams can inspect intermediate tables, direct adaptors require strong dead-letter queues and payload logging for troubleshooting failed syncs.</li>
+</ul></div></div>
+<div class="block"><div class="label">Get involved</div><div class="block-main"><h3>Contribute a field benchmark</h3><p>If you are running a direct FHIR-to-DHIS2 adaptor alongside OHS components (for example for disease surveillance or DHIS2 Tracker case notification), share your mapping profile and operational lessons to advance this concept to a reference architecture.</p></div></div></template>
+<script id="blueprints-data" type="application/json">{"statuses": [{"id": "field-proven", "label": "Implemented in the field", "short": "Field-proven", "desc": "Validated in live digital health deployments with named implementing groups and project context."}, {"id": "pilot", "label": "In pilot", "short": "In pilot", "desc": "Under active development or field piloting with named partner groups; deployment details may be marked to be confirmed."}, {"id": "reference", "label": "Reference architecture", "short": "Reference", "desc": "Reviewed architectural pattern with concrete reference code or deployment configs, ready for field adoption."}, {"id": "concept", "label": "Concept", "short": "Concept", "desc": "Early architectural pattern exploring a community question; open for technical review and pilot partners."}], "blueprints": [{"id": "BP-01", "slug": "fhir-to-dhis2-openfn", "title": "Hybrid FHIR to DHIS2 reporting via OpenFn", "status": "field-proven", "question": "How do we connect frontline FHIR-native patient care with national DHIS2 aggregate reporting without double data entry?\n", "summary": "FHIR Data Pipes flattens clinical FHIR R4 resources into SQL indicator tables, and OpenFn runs scheduled transformation jobs to push verified aggregate payloads into DHIS2.\n", "category": "Hybrid & Coexistence", "systems": ["OHS FHIR Data Pipes", "SQL Data Warehouse", "OpenFn", "DHIS2", "HL7 FHIR R4"], "implementers": ["Nawi", "Palladium", "OpenFn"], "implementers_status": "", "project": "Data.FI", "deployment_context": "National HMIS aggregate reporting pipeline from clinical FHIR stores", "byline": "Data.FI field deployment · OHS Hybrid Architecture", "style": "--a:#07858A;--b:#2D86C4", "links": [{"label": "Watch Loom walkthrough", "url": "https://www.loom.com/share/3cbdb4e7c1a5441dbb0ca743d7c5392a?sid=022bef88-b9de-4f5f-849f-4fea7efaa742", "primary": true}, {"label": "OHS Adoption Pathways", "url": "https://docs.ohs.foundation/overview/solutions-and-pathways/"}, {"label": "FHIR Data Pipes on GitHub", "url": "https://github.com/ohs-foundation/fhir-data-pipes"}, {"label": "OpenFn Platform", "url": "https://www.openfn.org/"}], "involve": {"title": "", "text": ""}}, {"id": "BP-04", "slug": "non-fhir-to-fhir-analytics", "title": "Harmonizing Non-FHIR Collectors into FHIR Analytics", "status": "field-proven", "question": "How can health programs running legacy non-FHIR data collectors adopt standardized SQL-on-FHIR analytics incrementally before rebuilding frontline apps?\n", "summary": "Transform data from legacy field tools into FHIR R4 resources using OpenFn or OpenHIM, then use OHS FHIR Data Pipes to feed unified population dashboards.\n", "category": "Hybrid & Coexistence", "systems": ["Non-FHIR Field Collectors", "OpenFn", "OpenHIM", "HL7 FHIR R4", "OHS FHIR Data Pipes"], "implementers": ["SUMMIT Institute for Development", "OpenFn"], "implementers_status": "", "project": "", "deployment_context": "Implemented by multiple teams, including SUMMIT Institute for Development (non-FHIR to FHIR via OpenFn)", "byline": "OHS Hybrid Architecture · Incremental Modernization", "style": "--a:#D97706;--b:#2D86C4", "links": [{"label": "Architecture Samples (Sample 5)", "url": "https://docs.ohs.foundation/overview/architecture-samples/#sample-5-for-hybrid-architectures-and-non-fhir-coexistence", "primary": true}, {"label": "SUMMIT Institute for Development", "url": "https://www.sid-indonesia.org"}, {"label": "OpenFn Platform", "url": "https://www.openfn.org/"}, {"label": "FHIR Data Pipes", "url": "https://github.com/ohs-foundation/fhir-data-pipes"}], "involve": {"title": "", "text": ""}}, {"id": "BP-03", "slug": "fhir-openmrs-facade", "title": "Hybrid FHIR + OpenMRS Integration via FHIR Facade", "status": "pilot", "question": "How can offline-first FHIR mobile apps and SQL-on-FHIR analytics coexist with an existing OpenMRS EHR without replacing its core database?\n", "summary": "Route OHS mobile clients through the OHS FHIR Info Gateway to the OpenMRS FHIR2 R4 facade, while running FHIR Data Pipes against the same FHIR endpoint for unified SQL analytics.\n", "category": "Hybrid & Coexistence", "systems": ["OHS Mobile / KMP FHIR SDK", "OHS FHIR Info Gateway", "OpenMRS", "OpenMRS FHIR2 Module", "OHS FHIR Data Pipes"], "implementers": ["ICRC", "Madiro", "OpenMRS"], "implementers_status": "To be confirmed", "project": "", "deployment_context": "Believed to be developed and piloted by ICRC, Madiro, and OpenMRS (to be confirmed)", "byline": "OHS Hybrid Architecture · Coexistence with Global Goods", "style": "--a:#2D86C4;--b:#5A44C4", "links": [{"label": "OpenMRS Test Server Tutorial", "url": "https://docs.ohs.foundation/tutorials-and-codelabs/data-pipes-test-servers/", "primary": true}, {"label": "OHS Adoption Pathways", "url": "https://docs.ohs.foundation/overview/solutions-and-pathways/"}, {"label": "OpenMRS FHIR2 Module", "url": "https://wiki.openmrs.org/display/projects/FHIR+Module"}], "involve": {"title": "", "text": ""}}, {"id": "BP-02", "slug": "federated-fhir-reference-resolution", "title": "Cross-Server Reference Resolution in Federated FHIR Platforms", "status": "reference", "question": "How do we synchronize clinical FHIR resources across autonomous servers when local Resource.id keys differ between nodes?\n", "summary": "Use the OHS FHIR Info Gateway as a stateless perimeter proxy with a custom AccessChecker plugin and sub-2ms Redis lookup to rewrite local references via canonical business identifiers (illustrated with Indonesia's SATUSEHAT national FHIR platform and NIK) without modifying backend stores.\n", "category": "Federation & Ingress", "systems": ["OHS FHIR Info Gateway", "HAPI FHIR", "Google Cloud Healthcare API", "SATUSEHAT", "Redis"], "implementers": [], "implementers_status": "", "project": "", "deployment_context": "", "byline": "Community question (LinkedIn) · Federated FHIR Interoperability & Ingress Translation", "style": "--a:#5A44C4;--b:#2D86C4", "links": [{"label": "OHS FHIR Info Gateway", "url": "https://github.com/ohs-foundation/fhir-gateway", "primary": true}, {"label": "Privacy & Sync Proxy Docs", "url": "https://docs.ohs.foundation/overview/architecture-samples/"}, {"label": "SATUSEHAT NIK Identifier", "url": "https://fhir.kemkes.go.id/id/nik"}], "involve": {"title": "", "text": ""}}, {"id": "BP-05", "slug": "fhir-dhis2-direct-adaptor", "title": "Direct FHIR-to-DHIS2 Sync via 3P FHIR Adaptors", "status": "concept", "question": "When should a deployment connect a FHIR server directly to DHIS2 through a 3P FHIR adaptor versus aggregating via FHIR Data Pipes and OpenFn?\n", "summary": "Compares direct resource-to-DHIS2 Tracker adaptors against the field-proven SQL warehouse mediator pattern (BP-01) so architects can pick the right fit.\n", "category": "Hybrid & Coexistence", "systems": ["HL7 FHIR R4", "3P FHIR Adaptors", "DHIS2", "OHS FHIR Info Gateway"], "implementers": [], "implementers_status": "", "project": "", "deployment_context": "", "byline": "OHS Hybrid Architecture · DHIS2 Coexistence Trade-offs", "style": "--a:#5A44C4;--b:#5F6368", "links": [{"label": "Compare with BP-01 (Field-proven)", "url": "#/fhir-to-dhis2-openfn", "primary": true}, {"label": "OHS Adoption Pathways", "url": "https://docs.ohs.foundation/overview/solutions-and-pathways/"}], "involve": {"title": "", "text": ""}}]}</script>
+<script src="assets/site.js?v=20261230032200"></script>
+</body>
+</html>
